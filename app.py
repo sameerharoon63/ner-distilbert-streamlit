@@ -191,7 +191,7 @@ def highlight_entities(text, entities):
 # HEADER
 # =====================================================
 
-st.title("🔍 Named Entity Recognition System")
+st.title("🔍 Named Entity Recognition System By Sameer Haroon")
 
 st.caption(
     "Automatically identify and extract important entities "
