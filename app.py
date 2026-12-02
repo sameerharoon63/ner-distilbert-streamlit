@@ -101,20 +101,18 @@ def split_into_chunks(text, max_chars=700, overlap=80):
 # ENTITY EXTRACTION
 # =====================================================
 
+
 def extract_entities(text, ner):
 
-    chunks = split_into_chunks(text)
+    chunks = split_into_chunks(text, max_chars=700, overlap=80)
 
     entities = []
     seen = set()
 
     for offset, chunk in chunks:
 
-        results = ner(
-            chunk,
-            truncation=True,
-            max_length=256
-        )
+        # Run NER without unsupported pipeline arguments
+        results = ner(chunk)
 
         for item in results:
 
@@ -140,6 +138,7 @@ def extract_entities(text, ner):
     entities.sort(key=lambda x: (x["Start"], x["End"]))
 
     return entities
+
 
 
 # =====================================================
